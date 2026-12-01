@@ -609,7 +609,7 @@ def make_smart_square_mission(panel):
                                 panel.show_scan_summary(r, aborted=True))
                     return
 
-                time.sleep(SMART_SQUARE_SETTLE)
+                time.sleep(wp.get("settle_s", SMART_SQUARE_SETTLE))
                 res = panel.scan_at_waypoint(wp["name"], wp["scan"])
                 results.append(res)
 
