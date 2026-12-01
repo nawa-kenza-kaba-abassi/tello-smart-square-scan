@@ -1028,18 +1028,22 @@ class FlightPathView(tk.Frame):
     def _draw_side_view(self):
         c = self.alt_canvas
         c.delete('all')
-        w = max(100, c.winfo_width())
-        h = max(50, c.winfo_height())
+        w, h = c.winfo_width(), c.winfo_height()
+        if w < 100 or h < 26:
+            return
+
         snap = self.tracker.snapshot()
-        floor = h - 14
+        floor = h - 11
         c.create_line(10, floor, w - 10, floor, fill=C_DIM)
-        c.create_text(12, floor + 5, text="floor", fill=C_MUTED,
-                      font=FONT_LABEL, anchor='w')
+        c.create_text(12, floor - 1, text="floor", fill=C_MUTED,
+                      font=FONT_LABEL, anchor='sw')
+
         max_alt = 200.0
-        z = min(snap['z'], max_alt)
-        drone_y = floor - (z / max_alt) * (floor - 12)
+        z = max(0, min(snap['z'], max_alt))
+        drone_y = floor - (z / max_alt) * (floor - 10)
         dx = w / 2
         col = self.accent if snap['airborne'] else C_MUTED
+
         c.create_line(dx, floor, dx, drone_y, fill=BORDER, dash=(2, 2))
         c.create_oval(dx - 6, drone_y - 4, dx + 6, drone_y + 4,
                       outline=col, width=2)
