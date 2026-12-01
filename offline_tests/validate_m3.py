@@ -35,7 +35,7 @@ for wp in config["SMART_SQUARE_WAYPOINTS"]:
         scans.append((wp["name"], delay))
         print(f"{wp['name']}: {delay:.1f} s")
 
-expected = [("POINT A", 2.5), ("POINT B", 1.5), ("POINT B (2nd scan)", 1.5)]
+expected = expected = [("POINT A", 2.5), ("POINT B", 1.5), ("POINT C", 1.5)]
 if scans != expected:
     raise SystemExit(f"FAIL: unexpected scan sequence or delays: {scans}")
 if (x, y) != (0, 0):

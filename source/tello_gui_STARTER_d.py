@@ -166,7 +166,7 @@ SMART_SQUARE_WAYPOINTS = [
      "scan": "right", "scan_deg": 90, "return_deg": 90},
 
     {"name": "POINT C", "leg_cm": 60, "leg_dir": "back",
-     "scan": None,    "scan_deg": 0,  "return_deg": 0},
+    "scan": "right", "scan_deg": 90, "return_deg": 90},
 
     {"name": "START",   "leg_cm": 60, "leg_dir": "left",
      "scan": None,    "scan_deg": 0,  "return_deg": 0},
