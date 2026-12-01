@@ -11,6 +11,7 @@ venv/
 *.exe
 *.o
 *.obj
+*.dll
 
 # Fichiers système et secrets
 .DS_Store
