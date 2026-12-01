@@ -159,7 +159,8 @@ SMART_SQUARE_CLASSES  = ["suitcase", "book", "cell phone", "remote",
 
 SMART_SQUARE_WAYPOINTS = [
     {"name": "POINT A", "leg_cm": 60, "leg_dir": "forward",
-     "scan": "left",  "scan_deg": 90, "return_deg": 90},
+    "scan": "left", "scan_deg": 90, "return_deg": 90,
+    "settle_s": 2.5},
 
     {"name": "POINT B", "leg_cm": 60, "leg_dir": "right",
      "scan": "right", "scan_deg": 90, "return_deg": 90},
