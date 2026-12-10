@@ -1,0 +1,209 @@
+MISSION 3 - OFFLINE VALIDATION REPORT
+==================================================
+Execution date: 10/12/2026 19:41:57
+
+TEST: test_mock_connection.py
+RESULT: PASS
+--------------------------------------------------
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] forward 60
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] cw 90
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=90.0°
+[MOCK REPLY] ok
+[MOCK SEND] land
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=90.0°
+[MOCK REPLY] ok
+
+===== MOCK COMMAND LOG =====
+1. takeoff
+2. forward 60
+3. cw 90
+4. land
+============================
+
+PASS: Mock SDK accepts valid commands and updates its state correctly.
+
+
+TEST: test_m3_delays.py
+RESULT: PASS
+--------------------------------------------------
+POINT A: scan left | wait 2.5 s
+POINT B: scan right | wait 1.5 s
+POINT C: scan right | wait 1.5 s
+PASS: correct delays and directions at A, B and C in simulation
+
+
+TEST: test_m3_abort.py
+RESULT: PASS
+--------------------------------------------------
+Simulated commands: speed 30 -> takeoff -> forward 60 -> ccw 90
+PASS: rotation refused at A, mission aborted before scan or travel to B
+
+
+TEST: test_m3_mock_mission.py
+RESULT: PASS
+--------------------------------------------------
+
+===== RUNNING REAL MISSION WITH MOCK =====
+[MOCK SEND] speed 30
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] forward 60
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] ccw 90
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=270.0°
+[MOCK REPLY] ok
+[MOCK SEND] cw 90
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] right 60
+[MOCK POSITION] X=60.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] cw 90
+[MOCK POSITION] X=60.0 cm | Y=60.0 cm | Heading=90.0°
+[MOCK REPLY] ok
+[MOCK SEND] ccw 90
+[MOCK POSITION] X=60.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] back 60
+[MOCK POSITION] X=60.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] cw 90
+[MOCK POSITION] X=60.0 cm | Y=0.0 cm | Heading=90.0°
+[MOCK REPLY] ok
+[MOCK SEND] ccw 90
+[MOCK POSITION] X=60.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] left 60
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] land
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+
+===== VALIDATION =====
+PASS: observations at A, B and C
+PASS: observation delays
+PASS: command sequence and scan rotations
+PASS: final position is START (0, 0)
+PASS: final heading is 0 degrees
+PASS: drone landed
+PASS: no mission abort
+PASS: three scan events recorded
+PASS: mission summary reports successful completion
+
+ALL MISSION TESTS PASSED
+
+===== MOCK MISSION SUMMARY =====
+Final position : (0.0, 0.0) cm
+Final heading  : 0.0°
+Altitude       : 0.0 cm
+Airborne       : False
+Scan events    : 3
+Aborted        : False
+================================
+
+
+TEST: validate_m3.py
+RESULT: PASS
+--------------------------------------------------
+POINT A: 2.5 s
+POINT B: 1.5 s
+POINT C: 1.5 s
+PASS: expected scan delays and return to START (0, 0) cm
+Route diagram saved to evidence\mission03\M3_planned_route_final_result.png
+
+
+TEST: test_m3_edge_cases.py
+RESULT: PASS
+--------------------------------------------------
+
+========== MISSION 3 EDGE CASES ==========
+
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] forward 10
+[MOCK REPLY] error (Distance out of range (20-500 cm))
+PASS | test_distance_too_small
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] forward 501
+[MOCK REPLY] error (Distance out of range (20-500 cm))
+PASS | test_distance_too_large
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] fly 60
+[MOCK REPLY] error (Unsupported command: fly)
+PASS | test_unsupported_command
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] forward 60
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] right 60
+[MOCK POSITION] X=60.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] back 60
+[MOCK POSITION] X=60.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] land
+[MOCK POSITION] X=60.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK REPLY] error (Return to START failed: 60.0 cm from origin)
+PASS | test_incorrect_return_to_start
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] forward 60
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] right 60
+[MOCK POSITION] X=60.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] back 60
+[MOCK POSITION] X=60.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] left 60
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] land
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK CHECK] Return to START confirmed (0.0 cm from origin)
+PASS | test_valid_return_to_start
+[MOCK SEND] takeoff
+[MOCK POSITION] X=0.0 cm | Y=0.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+[MOCK SEND] forward 60
+[MOCK POSITION] X=0.0 cm | Y=60.0 cm | Heading=0.0°
+[MOCK REPLY] ok
+PASS | test_repeated_scans
+
+========== EDGE CASE REPORT ==========
+EDGE CASES: 6/6 passed
+EDGE CASE VALIDATION: SUCCESS
+
+
+FINAL TEST REPORT
+==================================================
+PASS | test_mock_connection.py
+PASS | test_m3_delays.py
+PASS | test_m3_abort.py
+PASS | test_m3_mock_mission.py
+PASS | validate_m3.py
+PASS | test_m3_edge_cases.py
+
+TOTAL: 6/6 tests passed
+MISSION 3 OFFLINE VALIDATION: SUCCESS
