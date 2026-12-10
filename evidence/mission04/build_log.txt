@@ -1,0 +1,8 @@
+﻿gcc -O2 -std=c11 -Wall -Wextra -Werror -shared -o bbox_metrics.dll bbox_metrics_student.c -lm
+exit code: 0
+
+FullName                                                                          Length LastWriteTime      
+--------                                                                          ------ -------------      
+C:\Users\lustrissy antoine\VScode\tello-smart-square-scan\source\bbox_metrics.dll  95355 10/12/2026 15:32:24
+
+
