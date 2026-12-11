@@ -1,0 +1,21 @@
+
+{
+    "test_id": "TC03",
+    "description": "No Mission Pad detected",
+    "reference_time": "2026-12-11T10:30:05Z",
+    "checkpoint": "A",
+    "expected_result": "REJECT",
+    "observations": [
+        {
+            "observation_id": "TC03-001",
+            "mid": -1,
+            "x": 999.0,
+            "y": 999.0,
+            "z": 999.0,
+            "timestamp": "2026-12-11T10:30:04Z",
+            "checkpoint": "A",
+            "source": "OFFLINE FIXTURE",
+            "program_version": "1.0.0"
+        }
+    ]
+}

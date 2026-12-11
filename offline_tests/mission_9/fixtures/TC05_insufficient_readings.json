@@ -1,0 +1,72 @@
+
+{
+    "test_id": "TC05",
+    "description": "Insufficient readings and excessive measurement dispersion",
+    "reference_time": "2026-12-11T10:30:05Z",
+    "checkpoint": "A",
+    "expected_result": "REJECT",
+    "observations": [
+        {
+            "observation_id": "TC05-001",
+            "mid": 2,
+            "x": 12.0,
+            "y": -3.0,
+            "z": 80.0,
+            "timestamp": "2026-12-11T10:30:03Z",
+            "checkpoint": "A",
+            "source": "OFFLINE FIXTURE",
+            "program_version": "1.0.0"
+        },
+        {
+            "observation_id": "TC05-002",
+            "mid": 2,
+            "x": 13.0,
+            "y": -2.0,
+            "z": 81.0,
+            "timestamp": "2026-12-11T10:30:04Z",
+            "checkpoint": "A",
+            "source": "OFFLINE FIXTURE",
+            "program_version": "1.0.0"
+        }
+    ],
+    "additional_scenario": {
+        "scenario_id": "TC05-B",
+        "description": "Three valid readings with excessive dispersion",
+        "expected_result": "REJECT",
+        "observations": [
+            {
+                "observation_id": "TC05-B-001",
+                "mid": 2,
+                "x": 10.0,
+                "y": -3.0,
+                "z": 80.0,
+                "timestamp": "2026-12-11T10:30:03Z",
+                "checkpoint": "A",
+                "source": "OFFLINE FIXTURE",
+                "program_version": "1.0.0"
+            },
+            {
+                "observation_id": "TC05-B-002",
+                "mid": 2,
+                "x": 20.0,
+                "y": -2.0,
+                "z": 81.0,
+                "timestamp": "2026-12-11T10:30:04Z",
+                "checkpoint": "A",
+                "source": "OFFLINE FIXTURE",
+                "program_version": "1.0.0"
+            },
+            {
+                "observation_id": "TC05-B-003",
+                "mid": 2,
+                "x": 30.0,
+                "y": -3.5,
+                "z": 80.5,
+                "timestamp": "2026-12-11T10:30:04Z",
+                "checkpoint": "A",
+                "source": "OFFLINE FIXTURE",
+                "program_version": "1.0.0"
+            }
+        ]
+    }
+}

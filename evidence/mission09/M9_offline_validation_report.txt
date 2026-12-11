@@ -1,0 +1,237 @@
+MISSION 9 - OFFLINE VALIDATION REPORT
+Generated: 2026-12-11T18:37:16.024315+08:00
+Program version: 1.0.0
+Execution mode: OFFLINE FIXTURES ONLY
+Drone connection: NOT USED
+Automatic movement correction: NOT IMPLEMENTED
+
+=================================================================
+TC01 - Correct Pad, complete, recent and distinct observations
+=================================================================
+Expected result: ACCEPT
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC01-001: mid=2, x=12.0, y=-3.0, z=80.0, time=2026-12-11T10:30:03Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+TC01-002: mid=2, x=13.0, y=-2.0, z=81.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+TC01-003: mid=2, x=12.5, y=-3.5, z=80.5, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+
+GROUP VALIDATION
+Decision: ACCEPT
+Reason code: GROUP_ACCEPTED
+Reason: 3 readings accepted. Dispersion: {'x': 1.0, 'y': 1.5, 'z': 1.0}.
+
+STATISTICAL ANALYSIS
+Valid readings: 3
+Planned attempts: 3
+Recognition rate: 100.0%
+
+Median coordinates (cm):
+X: 12.5
+Y: -3.0
+Z: 80.5
+
+Dispersion (cm):
+X: 1.0
+Y: 1.5
+Z: 1.0
+
+Actual result: ACCEPT
+Test status: PASS
+Rejected reason codes: None
+
+=================================================================
+TC02 - Wrong Mission Pad ID
+=================================================================
+Expected result: REJECT
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC02-001: mid=3, x=10.0, y=5.0, z=80.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: REJECT
+  Reason code: WRONG_PAD
+  Reason: Expected Pad 2, detected Pad 3.
+
+Actual result: REJECT
+Test status: PASS
+Rejected reason codes: WRONG_PAD
+
+=================================================================
+TC03 - No Mission Pad detected
+=================================================================
+Expected result: REJECT
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC03-001: mid=-1, x=999.0, y=999.0, z=999.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: REJECT
+  Reason code: NO_PAD
+  Reason: No Mission Pad was detected. Coordinates are not valid.
+
+Actual result: REJECT
+Test status: PASS
+Rejected reason codes: NO_PAD
+
+=================================================================
+TC04 - Stale and duplicate observations
+=================================================================
+Expected result: REJECT
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC04-001: mid=2, x=12.0, y=-3.0, z=80.0, time=2026-12-11T10:30:05Z, source=OFFLINE FIXTURE
+  Decision: REJECT
+  Reason code: STALE
+  Reason: Observation is 5.00s old.
+TC04-001: mid=2, x=12.5, y=-3.0, z=80.0, time=2026-12-11T10:30:09Z, source=OFFLINE FIXTURE
+  Decision: REJECT
+  Reason code: DUPLICATE
+  Reason: Observation ID has already been processed.
+
+STATISTICAL ANALYSIS
+Valid readings: 0
+Planned attempts: 2
+Recognition rate: 0.0%
+Median coordinates (cm):
+X: None
+Y: None
+Z: None
+Dispersion (cm):
+X: None
+Y: None
+Z: None
+
+Actual result: REJECT
+Test status: PASS
+Rejected reason codes: STALE, DUPLICATE
+
+=================================================================
+TC05 - Insufficient readings and excessive measurement dispersion
+=================================================================
+Expected result: REJECT
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC05-001: mid=2, x=12.0, y=-3.0, z=80.0, time=2026-12-11T10:30:03Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+TC05-002: mid=2, x=13.0, y=-2.0, z=81.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+
+TC05-A - INSUFFICIENT READINGS
+Decision: REJECT
+Reason code: TOO_FEW_READINGS
+Reason: Received 2 valid readings; 3 required.
+
+TC05-B - Three valid readings with excessive dispersion
+Decision: REJECT
+Reason code: UNSTABLE_READINGS
+Reason: Dispersion exceeds 5.0 cm on: x.
+
+Actual result: REJECT
+Test status: PASS
+Rejected reason codes: TOO_FEW_READINGS, UNSTABLE_READINGS
+
+=================================================================
+TC06 - Missing Pad orientation and room reference
+=================================================================
+Expected result: REJECT_GLOBAL_CONVERSION
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC06-001: mid=2, x=12.0, y=-3.0, z=80.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+
+REFERENCE FRAME VALIDATION
+Local observation: AVAILABLE
+Coordinate frame: PAD-LOCAL
+Global conversion: REJECTED
+Reason code: MISSING_PAD_ORIENTATION
+Reason: Only PAD-LOCAL coordinates can be reported.
+
+Actual result: REJECT_GLOBAL_CONVERSION
+Test status: PASS
+Rejected reason codes: None
+
+=================================================================
+TC07 - Valid Pad orientation and room reference
+=================================================================
+Expected result: ACCEPT_GLOBAL_CONVERSION
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC07-001: mid=2, x=12.0, y=-3.0, z=80.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+
+REFERENCE FRAME VALIDATION
+Local observation: AVAILABLE
+Coordinate frame: PAD-LOCAL
+Global conversion: ALLOWED
+Reason code: REFERENCE_VERIFIED
+Reason: Pad orientation and room reference fields are valid.
+
+Actual result: ACCEPT_GLOBAL_CONVERSION
+Test status: PASS
+Rejected reason codes: None
+
+=================================================================
+TC08 - Invalid room reference axes
+=================================================================
+Expected result: REJECT_GLOBAL_CONVERSION
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC08-001: mid=2, x=12.0, y=-3.0, z=80.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: ACCEPT
+  Reason code: ACCEPTED
+  Reason: Observation passed individual validation.
+
+REFERENCE FRAME VALIDATION
+Local observation: AVAILABLE
+Coordinate frame: PAD-LOCAL
+Global conversion: REJECTED
+Reason code: INVALID_ROOM_AXES
+Reason: Room X and Y axis directions are not correctly defined.
+
+Actual result: REJECT_GLOBAL_CONVERSION
+Test status: PASS
+Rejected reason codes: None
+
+=================================================================
+TC09 - Observation assigned to the wrong checkpoint
+=================================================================
+Expected result: REJECT
+Program version: 1.0.0
+
+OBSERVATION LOG
+TC09-001: mid=3, x=12.0, y=-3.0, z=80.0, time=2026-12-11T10:30:04Z, source=OFFLINE FIXTURE
+  Decision: REJECT
+  Reason code: CHECKPOINT_MISMATCH
+  Reason: Expected checkpoint A, received B.
+
+Actual result: REJECT
+Test status: PASS
+Rejected reason codes: CHECKPOINT_MISMATCH
+
+=================================================================
+FINAL SUMMARY
+=================================================================
+Tests passed: 9/9
+Tests failed: 0/9
+Overall result: PASS

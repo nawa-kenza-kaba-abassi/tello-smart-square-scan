@@ -1,0 +1,12 @@
+{
+    "program_version": "1.0.0",
+    "freshness_limit_seconds": 2,
+    "minimum_valid_readings": 3,
+    "maximum_dispersion_cm": 5.0,
+    "expected_pad_ids": {
+        "START": 1,
+        "A": 2,
+        "B": 3,
+        "C": 4
+    }
+}
