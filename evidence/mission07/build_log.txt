@@ -1,0 +1,8 @@
+﻿gcc -O2 -std=c11 -Wall -Wextra -Werror -shared -o colour_histogram_student.dll colour_histogram_student.c
+exit code: 0
+
+FullName                                                                                      Length LastWriteTime      
+--------                                                                                      ------ -------------      
+C:\Users\lustrissy antoine\VScode\tello-smart-square-scan\source\colour_histogram_student.dll  95370 11/12/2026 16:56:20
+
+
