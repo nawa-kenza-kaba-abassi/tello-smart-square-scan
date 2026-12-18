@@ -1,0 +1,4 @@
+wall_time,command,response,status
+12:00:01,command,ok,OK
+12:00:02,forward 30,ok,OK
+12:00:03,land,ok,OK

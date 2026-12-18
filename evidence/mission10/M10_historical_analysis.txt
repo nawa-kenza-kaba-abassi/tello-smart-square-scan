@@ -1,0 +1,108 @@
+
+MISSION 10 - HISTORICAL INCIDENT ANALYSIS
+=========================================
+
+1. SOURCE AND LIMITATIONS
+-------------------------
+The analysis is based on the Mission 10 Student Guide,
+which transcribes observations from the lecturer's
+15 October 2026 Test 2 archive.
+
+The original CSV archive was not distributed to the team.
+Therefore, the original CSV records could not be independently
+inspected or verified.
+
+Original Run ID: NOT RECORDED
+Source archive: NOT AVAILABLE
+
+2. DOCUMENTED OBSERVATION
+-------------------------
+Date: 15 October 2026
+Test: T2
+
+The guide reports the following event:
+
+Time: 16:59:54
+Event: COMMAND FAILED
+Command: cw 90
+Response: error No valid imu
+
+The guide also mentions neighboring activity rows
+and an ABORTED summary.
+
+This is evidence of an explicit IMU-related command refusal.
+It is not, by itself, proof of the underlying physical cause.
+
+3. EVENT INTERPRETATION
+-----------------------
+The command cw 90 was rejected with the response
+"error No valid imu".
+
+This indicates that the command was not accepted
+because the SDK reported an IMU validity problem.
+
+The available transcription does not establish:
+- The exact physical drone attitude.
+- The precise route deviation.
+- The moment when the underlying problem began.
+- The hardware or software root cause.
+- Whether the drone physically landed.
+
+4. SUPPORTED FINDINGS
+---------------------
+- An explicit IMU refusal was reported.
+- The affected command was cw 90.
+- The guide reports a COMMAND FAILED event.
+- An ABORTED summary is mentioned.
+- The incident requires investigation rather than
+  an automatic command retry.
+
+5. UNRESOLVED HYPOTHESES
+------------------------
+Possible areas for investigation include:
+
+- IMU initialization or calibration state.
+- Sensor data validity or availability.
+- A transient communication or SDK issue.
+- A hardware or firmware-related problem.
+
+These are investigation hypotheses only.
+The available evidence does not confirm any of them.
+
+6. TIMEOUT VS IMU REFUSAL
+-------------------------
+An IMU refusal is an explicit response:
+"error No valid imu".
+
+A timeout means that no response was received
+within the expected time.
+
+These events must not be treated as equivalent:
+- IMU refusal: explicit rejection.
+- Timeout: command outcome uncertain.
+
+Neither event alone establishes the physical root cause.
+
+7. SEPARATE LATER LOG
+---------------------
+The guide also references a separate activity file:
+20261015_170002_activity.csv
+
+It must not automatically be treated as part of
+the same flight or the same incident.
+
+A software landing acknowledgement must not be
+considered proof of physical grounding.
+
+8. CONCLUSION
+-------------
+The available documentation supports the conclusion
+that an explicit IMU refusal occurred during Test 2.
+
+However, the original CSV archive was unavailable,
+and the documented information is insufficient
+to identify the root cause or reconstruct the
+complete physical flight sequence.
+
+Further diagnosis would require the original logs
+and additional validated telemetry.

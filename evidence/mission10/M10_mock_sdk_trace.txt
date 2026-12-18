@@ -1,0 +1,60 @@
+{
+    "title": "Mission 10 - Mock SDK Demonstration",
+    "generated_at": "2026-12-18 12:49:06 Malaisie",
+    "execution_mode": "OFFLINE SIMULATION",
+    "scenario": [
+        {
+            "step": 1,
+            "command": "cw 90",
+            "result": "IMU_REFUSAL",
+            "description": "Simulated IMU refusal."
+        },
+        {
+            "step": 2,
+            "command": "forward 30",
+            "result": "BLOCKED",
+            "description": "Movement blocked by the safety policy."
+        }
+    ],
+    "final_state": "IMU_FAULT",
+    "sent_commands": [
+        "cw 90"
+    ],
+    "blocked_commands": [
+        "forward 30"
+    ],
+    "sdk_trace": [
+        {
+            "command": "cw 90",
+            "status": "IMU_REFUSAL",
+            "response": "error No valid imu"
+        },
+        {
+            "command": "forward 30",
+            "status": "BLOCKED",
+            "response": null,
+            "reason": "IMU fault detected"
+        }
+    ],
+    "safety_events": [
+        {
+            "command": "cw 90",
+            "response": "error No valid imu",
+            "state": "IMU_FAULT",
+            "status": "IMU_REFUSAL"
+        },
+        {
+            "command": "forward 30",
+            "response": null,
+            "state": "IMU_FAULT",
+            "status": "BLOCKED",
+            "reason": "IMU fault detected"
+        }
+    ],
+    "limitations": [
+        "Synthetic simulation only.",
+        "No real Tello connection.",
+        "No network communication.",
+        "No physical flight or IMU fault injection."
+    ]
+}

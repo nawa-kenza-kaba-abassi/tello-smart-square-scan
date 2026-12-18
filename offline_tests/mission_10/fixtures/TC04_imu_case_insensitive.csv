@@ -1,0 +1,3 @@
+wall_time,command,response,status
+12:03:01,CW 90,ERROR NO VALID IMU,ERROR
+12:03:02,forward 30,ok,OK

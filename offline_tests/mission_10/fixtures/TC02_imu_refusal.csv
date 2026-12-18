@@ -1,0 +1,4 @@
+wall_time,command,response,status
+12:01:01,command,ok,OK
+12:01:02,cw 90,error No valid imu,ERROR
+12:01:03,land,ok,OK
