@@ -34,6 +34,7 @@ import threading
 import time
 import tkinter as tk
 from tkinter import ttk
+from mission09_bridge import Mission09Bridge
 
 # Tame the Tello H.264 stream BEFORE cv2 is imported (must be env vars):
 #  - larger UDP fifo + non-fatal overruns => far fewer "error while decoding
@@ -202,6 +203,7 @@ class PositionTracker:
     def __init__(self):
         self._lock   = threading.Lock()
         self.reset()
+        self.mission09_bridge = Mission09Bridge(checkpoint="START")
 
     def reset(self):
         with self._lock:
@@ -2332,6 +2334,8 @@ class TelloThemedPanel(tk.Tk):
             session['drone'].abort = True
             self._connected = False
             self._stop_flag = True
+        report_path = self.mission09_bridge.stop()
+        self.log(f"Mission 9 report saved: {report_path}", 'ok')
         self.connect_btn.configure(text="[ CLEANING UP... ]", state='disabled')
         self.start_btn.configure(state='disabled')
         self.stop_btn.configure(state='disabled')
@@ -2386,6 +2390,7 @@ class TelloThemedPanel(tk.Tk):
                 return
             def connected():
                 self._connected = True
+                self.mission09_bridge.start()
                 self.conn_dot.configure(fg=C_GREEN)
                 self.conn_lbl.configure(text='ONLINE', fg=C_GREEN)
                 self.connect_btn.configure(text="[ DISCONNECT ]", state='normal')
@@ -2687,6 +2692,7 @@ class TelloThemedPanel(tk.Tk):
                     self._telem_received = time.monotonic()
                     self._stale_telem_landing = False
                     session['drone'].telem = record
+                    self.mission09_bridge.on_telemetry(record, self._telem_received)
                     self._pkt_count += 1
                     if not self._telem_ready and self._pkt_count >= TELEM_READY:
                         self._telem_ready = True
