@@ -36,8 +36,9 @@ import tkinter as tk
 from tkinter import ttk
 try:
     from mission09_bridge import Mission09Bridge
-except ImportError:
+except ImportError as _m9_err:
     Mission09Bridge = None
+    _M9_IMPORT_ERROR = _m9_err
 
 # Tame the Tello H.264 stream BEFORE cv2 is imported (must be env vars):
 #  - larger UDP fifo + non-fatal overruns => far fewer "error while decoding
@@ -1214,7 +1215,7 @@ class TelloThemedPanel(tk.Tk):
         if not MISSION9_ENABLED:
             return
         if Mission09Bridge is None:
-            self.log("Mission 9 requested but mission09_bridge.py was not found.", 'error')
+            self.log(f"Mission 9 import failed: {globals().get('_M9_IMPORT_ERROR')}", 'error')
             return
         try:
             self.mission09_bridge = Mission09Bridge(checkpoint="START")
