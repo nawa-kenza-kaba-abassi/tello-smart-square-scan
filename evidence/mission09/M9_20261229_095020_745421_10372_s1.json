@@ -1,0 +1,26 @@
+{
+    "run_id": "20261229_095020_745421_10372",
+    "program_version": "1.0.0",
+    "config": {
+        "program_version": "1.0.0",
+        "freshness_limit_seconds": 2,
+        "minimum_valid_readings": 3,
+        "maximum_dispersion_cm": 5.0,
+        "expected_pad_ids": {
+            "START": 1,
+            "A": 2,
+            "B": 3,
+            "C": 4
+        }
+    },
+    "source": "REAL LOG",
+    "coordinate_frame": "PAD-LOCAL",
+    "attempt_rule": "one attempt = one state packet received inside the window",
+    "window_rule": "window = the stationary dwell after an acknowledged move or takeoff",
+    "repeat_rule": "repeated = same mid, x, y, z as the previous packet",
+    "freshness_note": "Packets are validated when received, so the age check passes by construction. Use the repeated flag instead.",
+    "field_verification": "NOT ASSESSED BY SOFTWARE: needs approved flight video, lecturer decision and matching logs.",
+    "packets_recorded": 242,
+    "logger_errors": 0,
+    "windows": []
+}
